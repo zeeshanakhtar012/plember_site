@@ -42,7 +42,7 @@ export default async function CityPage({ params }: Props) {
         ]}
       />
       <ServiceSchema title={`Klempner in ${city.name}`} description={city.description} />
-      <HeroSection district={city.name} phone={city.phone} />
+      <HeroSection district={city.name} phone={city.phone} citySlug={slug} />
 
       <section className="py-16">
         <div className="max-w-7xl mx-auto px-4">

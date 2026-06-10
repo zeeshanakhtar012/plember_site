@@ -74,7 +74,7 @@ export default async function CityServicePage({ params }: Props) {
           title={`${service.title} in ${city.name}`}
           description={`${service.description} in ${city.name}. ${city.description}`}
         />
-        <HeroSection service={service.title} district={city.name} phone={city.phone} />
+        <HeroSection service={service.title} district={city.name} phone={city.phone} citySlug={citySlug} />
 
         {service.image && (
           <section className="py-16 bg-white">
@@ -154,7 +154,7 @@ export default async function CityServicePage({ params }: Props) {
             { name: district, url: `${baseUrl}/${city.slug}/${slug}` },
           ]}
         />
-        <HeroSection district={district} phone={city.phone} />
+        <HeroSection district={district} phone={city.phone} citySlug={citySlug} />
 
         <section className="py-16">
           <div className="max-w-3xl mx-auto px-4">

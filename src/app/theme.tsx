@@ -1,17 +1,26 @@
 'use client';
 import { useEffect } from 'react';
 import { getSiteConfig } from '@/data/site';
+import { getCityBySlug } from '@/data/cities';
+import { CITY_PROFILES } from '@/data/city-profiles';
 import { THEMES } from '@/lib/themes';
+import { useCityFromPath } from '@/lib/useCity';
+
+import { getEffectiveTheme } from '@/lib/theme-utils';
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const config = getSiteConfig();
-  const brand = config.brand;
-  const accent = config.accent;
-  const theme = THEMES[config.theme];
+  const citySlug = useCityFromPath();
+  const city = citySlug ? getCityBySlug(citySlug) : undefined;
+  const profile = city ? CITY_PROFILES.find(p => p.id === city.profileId) : undefined;
+
+  const brand = profile?.brand || config.brand;
+  const accent = profile?.accent || config.accent;
+  const themeId = profile?.theme || config.theme;
 
   useEffect(() => {
-    document.documentElement.dataset.theme = config.theme;
-  }, [config.theme]);
+    document.documentElement.dataset.theme = themeId;
+  }, [themeId]);
 
   const cssVars = `
 :root {

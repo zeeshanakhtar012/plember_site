@@ -1,18 +1,20 @@
 import { getSiteConfig } from '@/data/site';
-import { THEMES } from '@/lib/themes';
 import { CITIES } from '@/data/cities';
+import { getEffectiveTheme } from '@/lib/theme-utils';
 
 export default function HeroSection({
   service,
   district,
   phone,
+  citySlug,
 }: {
   service?: string;
   district?: string;
   phone?: string;
+  citySlug?: string;
 }) {
   const config = getSiteConfig();
-  const theme = THEMES[config.theme];
+  const theme = getEffectiveTheme(citySlug);
   const heroStyle = theme.hero;
   const location = district || 'Deutschland';
   const titleLine1 = service || 'Ihr Klempner Notdienst';
