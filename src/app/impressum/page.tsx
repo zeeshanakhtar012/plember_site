@@ -1,18 +1,24 @@
 import type { Metadata } from 'next';
 import { getMetaTitle } from '@/lib/utils';
 import { BreadcrumbSchema } from '@/components/SchemaMarkup';
+import { getSiteConfig } from '@/data/site';
 
-export const metadata: Metadata = {
-  title: getMetaTitle('Impressum'),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const config = getSiteConfig();
+  return {
+    title: getMetaTitle('Impressum'),
+  };
+}
 
 export default function ImpressumPage() {
+  const config = getSiteConfig();
+
   return (
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Startseite', url: 'https://ruhrpottfix.de' },
-          { name: 'Impressum', url: 'https://ruhrpottfix.de/impressum' },
+          { name: 'Startseite', url: `https://${config.domain}` },
+          { name: 'Impressum', url: `https://${config.domain}/impressum` },
         ]}
       />
       <section className="bg-navy-900 py-24 md:py-32">

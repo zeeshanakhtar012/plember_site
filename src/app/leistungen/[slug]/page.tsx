@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { SERVICES } from '@/data/site';
+import { SERVICES, getSiteConfig } from '@/data/site';
 import { CITIES } from '@/data/cities';
 import { getMetaTitle, getMetaDescription } from '@/lib/utils';
 import HeroSection from '@/components/HeroSection';
@@ -33,14 +33,15 @@ export default async function ServicePage({ params }: Props) {
   const { slug } = await params;
   const service = SERVICES.find((s) => s.slug === slug);
   if (!service) return <div className="py-20 text-center text-gray-500">Leistung nicht gefunden.</div>;
+  const config = getSiteConfig();
 
   return (
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Startseite', url: 'https://ruhrpottfix.de' },
-          { name: 'Leistungen', url: 'https://ruhrpottfix.de/leistungen' },
-          { name: service.title, url: `https://ruhrpottfix.de/leistungen/${service.slug}` },
+          { name: 'Startseite', url: `https://${config.domain}` },
+          { name: 'Leistungen', url: `https://${config.domain}/leistungen` },
+          { name: service.title, url: `https://${config.domain}/leistungen/${service.slug}` },
         ]}
       />
       <ServiceSchema title={service.title} description={service.description} />
@@ -60,8 +61,8 @@ export default async function ServicePage({ params }: Props) {
               schnell, zuverlässig und zu transparenten Festpreisen.
             </p>
             <p>
-              Als lokaler Klempnerbetrieb sind wir in ganz Hamburg für Sie unterwegs. Wir arbeiten mit modernster
-              Technik und langjähriger Erfahrung, um Ihr Problem fachgerecht und nachhaltig zu lösen.
+              Wir sind spezialisiert auf Rohrreinigung und Verstopfungsbeseitigung – das ist alles, was wir machen.
+              Aber das dafür mit modernster Technik und langjähriger Erfahrung.
             </p>
             <p>
               <strong className="text-navy-900">Rufen Sie uns jetzt an: Wir sind innerhalb von 30-60 Minuten bei Ihnen.</strong>

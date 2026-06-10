@@ -51,7 +51,7 @@ export default function Reviews() {
 
           <div className="lg:col-span-9 space-y-4 max-h-[700px] overflow-y-auto pr-2 custom-scrollbar">
             {REVIEWS.map((review, i) => (
-              <div key={i} className="card-premium">
+              <div key={i} className="card-theme">
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-navy-900 flex items-center justify-center text-white font-bold text-sm">

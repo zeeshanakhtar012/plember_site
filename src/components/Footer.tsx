@@ -1,11 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { useCityData } from '@/lib/useCity';
-import { SERVICES } from '@/data/site';
+import { SERVICES, getSiteConfig } from '@/data/site';
 
 export default function Footer() {
   const { city, citySlug } = useCityData();
   const currentYear = new Date().getFullYear();
+  const config = getSiteConfig();
 
   return (
     <footer className="bg-navy-900 text-white pt-16 pb-8">
@@ -19,14 +20,14 @@ export default function Footer() {
                 </svg>
               </div>
               <div>
-              <div className="text-lg font-bold">{city ? `RuhrPottFix – ${city.name}` : 'RuhrPottFix'}</div>
-              <div className="text-xs text-white/50">{city ? `Ihr Klempner in ${city.name}` : 'Klempner Notdienst & Rohrreinigung 24/7'}</div>
+              <div className="text-lg font-bold">{city ? `${config.name} – ${city.name}` : config.name}</div>
+              <div className="text-xs text-white/50">{city ? `${config.header.subtitle} in ${city.name}` : config.header.subtitle}</div>
               </div>
             </div>
             <p className="text-white/60 text-sm leading-relaxed">
               {city
-                ? `RuhrPottFix – Ihr zuverlässiger Klempnerbetrieb in ${city.name}. 24/7 Notdienst, Festpreise, schnelle Hilfe.`
-                : 'RuhrPottFix – Ihr zuverlässiger Klempnerbetrieb in 20 deutschen Städten. 24/7 Notdienst, Festpreise, schnelle Hilfe.'}
+                ? `${config.footer.description} in ${city.name}.`
+                : config.footer.description}
             </p>
             <div className="flex gap-3">
               <a
@@ -102,7 +103,7 @@ export default function Footer() {
 
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-white/30 text-sm">
-            &copy; {currentYear} RuhrPottFix – Rohrreinigung in ganz Deutschland. Alle Rechte vorbehalten.
+            &copy; {currentYear} {config.footer.copyright}
           </p>
           <div className="flex gap-6">
             <Link href="/impressum" className="text-white/30 hover:text-white/50 text-sm transition-colors">Impressum</Link>

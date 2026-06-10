@@ -1,4 +1,4 @@
-import { SITE_URL, SITE_NAME } from '@/data/site';
+import { SITE_NAME, SITE_URL } from '@/data/site';
 import { CITIES, getCityBySlug, getCityAdjective } from '@/data/cities';
 
 export function formatPhone(phone: string) {
@@ -7,7 +7,7 @@ export function formatPhone(phone: string) {
 
 export function getBusinessName(citySlug?: string) {
   const city = citySlug ? getCityBySlug(citySlug) : CITIES[0];
-  return city ? `RuhrPottFix – ${city.name}` : SITE_NAME;
+  return city ? `${SITE_NAME} – ${city.name}` : SITE_NAME;
 }
 
 export function getBusinessPhone(citySlug?: string) {
@@ -88,7 +88,7 @@ export function getMetaDescription(service: string, citySlug?: string) {
   if (city) {
     return `${service} in ${city.name}. 24/7 Notdienst, schnelle Hilfe, faire Preise. Jetzt anrufen: ${phone}`;
   }
-  return `${service} – RuhrPottFix 24/7 Notdienst, schnelle Hilfe, faire Preise.`;
+  return `${service} – ${SITE_NAME} 24/7 Notdienst, schnelle Hilfe, faire Preise.`;
 }
 
 export function getServiceDescription(service: string, citySlug: string): string {

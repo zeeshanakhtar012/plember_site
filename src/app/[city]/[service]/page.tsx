@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { CITIES, getCityBySlug } from '@/data/cities';
-import { SERVICES } from '@/data/site';
+import { SERVICES, getSiteConfig } from '@/data/site';
 import { getMetaDescription } from '@/lib/utils';
 import HeroSection from '@/components/HeroSection';
 import EmergencyCTA from '@/components/EmergencyCTA';
@@ -30,21 +30,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const city = getCityBySlug(citySlug);
   const service = city ? SERVICES.find((s) => s.slug === slug) : null;
   const district = city ? city.districts.find((d) => d.toLowerCase().replace(/\s+/g, '-') === slug) : null;
+  const config = getSiteConfig();
 
   if (!city) return {};
   if (service) {
     return {
-      title: `${service.title} in ${city.name} – Klempner ${city.name} 24/7`,
+      title: `${service.title} in ${city.name} – ${config.name} ${city.name}`,
       description: getMetaDescription(`${service.title} in ${city.name}`, citySlug),
     };
   }
   if (district) {
     return {
-      title: `Klempner in ${district} (${city.name}) – Klempner ${city.name} 24/7`,
+      title: `${config.name} in ${district} (${city.name})`,
       description: getMetaDescription(`Klempner in ${district}, ${city.name}`, citySlug),
     };
   }
-  return { title: `Klempner in ${city.name} – Klempner ${city.name} 24/7` };
+  return { title: `${config.name} in ${city.name}` };
 }
 
 export default async function CityServicePage({ params }: Props) {
@@ -56,8 +57,8 @@ export default async function CityServicePage({ params }: Props) {
   const district = city.districts.find(
     (d) => d.toLowerCase().replace(/\s+/g, '-') === slug
   );
-
-  const baseUrl = 'https://ruhrpottfix.de';
+  const config = getSiteConfig();
+  const baseUrl = `https://${config.domain}`;
 
   if (service) {
     return (
@@ -97,8 +98,8 @@ export default async function CityServicePage({ params }: Props) {
             <div className="prose prose-gray max-w-none">
               <p className="text-gray-600 leading-relaxed mb-4">
                 Sie benötigen {service.title.toLowerCase()} in {city.name}? Unser erfahrenes Team ist
-                für Sie da – schnell, zuverlässig und zu transparenten Festpreisen. Als lokaler
-                Klempnerbetrieb sind wir in ganz {city.name} und Umgebung für Sie unterwegs.
+                für Sie da – schnell, zuverlässig und zu transparenten Festpreisen. Wir sind
+                spezialisiert auf Rohrreinigung und Verstopfungsbeseitigung in ganz {city.name} und Umgebung.
               </p>
               <p className="text-gray-600 leading-relaxed mb-4">
                 Vertrauen Sie auf unsere langjährige Erfahrung und moderne Ausstattung. Wir lösen Ihr
@@ -162,15 +163,15 @@ export default async function CityServicePage({ params }: Props) {
             </h2>
             <div className="prose prose-gray max-w-none">
               <p className="text-gray-600 leading-relaxed mb-4">
-                Sie wohnen in {district} und benötigen einen Klempner? Wir sind für Sie da –
-                schnell, zuverlässig und mit kurzer Anfahrt. Als lokaler Klempnerbetrieb kennen wir
+                Sie wohnen in {district} und brauchen Rohrreinigung oder Verstopfungsbeseitigung? Wir sind für Sie da –
+                schnell, zuverlässig und mit kurzer Anfahrt. Als lokaler Betrieb kennen wir
                 {district} und die umliegenden Stadtteile in {city.name} bestens.
               </p>
               <ul className="text-gray-600 space-y-2 mb-4">
-                <li>✓ Rohrreinigung & Abflussverstopfung</li>
-                <li>✓ Rohrbruch Reparatur & Wasserschaden</li>
-                <li>✓ 24/7 Klempner Notdienst</li>
-                <li>✓ Sanitärarbeiten & Installationen</li>
+                <li>✓ Rohrreinigung</li>
+                <li>✓ Verstopfungsbeseitigung</li>
+                <li>✓ Abflussreinigung</li>
+                <li>✓ 24/7 Notdienst</li>
                 <li>✓ Transparente Festpreise</li>
               </ul>
               <p className="text-gray-600 leading-relaxed">

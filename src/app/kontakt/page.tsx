@@ -2,19 +2,25 @@ import type { Metadata } from 'next';
 import { getMetaTitle } from '@/lib/utils';
 import { BreadcrumbSchema } from '@/components/SchemaMarkup';
 import ContactForm from '@/components/ContactForm';
+import { getSiteConfig } from '@/data/site';
 
-export const metadata: Metadata = {
-  title: getMetaTitle('Kontakt'),
-  description: 'Kontakt zum Klempner Notdienst in Hamburg. 24/7 erreichbar.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const config = getSiteConfig();
+  return {
+    title: getMetaTitle('Kontakt'),
+    description: `Kontakt zum ${config.name} Notdienst. 24/7 erreichbar.`,
+  };
+}
 
 export default function KontaktPage() {
+  const config = getSiteConfig();
+
   return (
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Startseite', url: 'https://ruhrpottfix.de' },
-          { name: 'Kontakt', url: 'https://ruhrpottfix.de/kontakt' },
+          { name: 'Startseite', url: `https://${config.domain}` },
+          { name: 'Kontakt', url: `https://${config.domain}/kontakt` },
         ]}
       />
       <section className="bg-navy-900 py-24 md:py-32">

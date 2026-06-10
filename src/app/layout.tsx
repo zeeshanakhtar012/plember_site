@@ -4,6 +4,8 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
+import { getSiteConfig } from '@/data/site';
+import { ThemeProvider } from './theme';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -15,24 +17,27 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: 'RuhrPottFix – Klempner Notdienst & Rohrreinigung 24/7',
-    template: '%s – RuhrPottFix',
-  },
-  description: 'RuhrPottFix Klempner Notdienst 24/7 in 20 deutschen Städten. Rohrreinigung, Abflussverstopfung, Rohrbruch & Wasserschaden. Schnell vor Ort. Faire Preise.',
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'de_DE',
-    siteName: 'RuhrPottFix',
-    title: 'RuhrPottFix – Klempner Notdienst & Rohrreinigung 24/7',
-    description: 'RuhrPottFix Klempner Notdienst 24/7. Rohrreinigung, Abflussverstopfung, Rohrbruch & Wasserschaden.',
-  },
-};
+export function generateMetadata(): Metadata {
+  const config = getSiteConfig();
+  return {
+    title: {
+      default: config.meta.defaultTitle,
+      template: config.meta.titleTemplate,
+    },
+    description: config.meta.defaultDescription,
+    robots: {
+      index: true,
+      follow: true,
+    },
+    openGraph: {
+      type: 'website',
+      locale: 'de_DE',
+      siteName: config.name,
+      title: config.meta.defaultTitle,
+      description: config.meta.defaultDescription,
+    },
+  };
+}
 
 export default function RootLayout({
   children,
@@ -42,10 +47,12 @@ export default function RootLayout({
   return (
     <html lang="de">
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
-        <Header />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        <ThemeProvider>
+          <Header />
+          <main className="min-h-screen">{children}</main>
+          <Footer />
+          <WhatsAppButton />
+        </ThemeProvider>
       </body>
     </html>
   );

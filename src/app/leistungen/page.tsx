@@ -1,29 +1,37 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { SERVICES } from '@/data/site';
+import { SERVICES, getSiteConfig } from '@/data/site';
 import { getMetaTitle, getMetaDescription } from '@/lib/utils';
 import { BreadcrumbSchema, ServiceSchema } from '@/components/SchemaMarkup';
 import EmergencyCTA from '@/components/EmergencyCTA';
 
-export const metadata: Metadata = {
-  title: getMetaTitle('Leistungen'),
-  description: getMetaDescription('Alle Klempnerleistungen'),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const config = getSiteConfig();
+  return {
+    title: getMetaTitle('Leistungen'),
+    description: getMetaDescription(`Alle Leistungen von ${config.name}`),
+  };
+}
 
 export default function LeistungenPage() {
+  const config = getSiteConfig();
+
   return (
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Startseite', url: 'https://ruhrpottfix.de' },
-          { name: 'Leistungen', url: 'https://ruhrpottfix.de/leistungen' },
+          { name: 'Startseite', url: `https://${config.domain}` },
+          { name: 'Leistungen', url: `https://${config.domain}/leistungen` },
         ]}
       />
       <section className="bg-navy-900 py-24 md:py-32">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="inline-flex items-center gap-2 bg-gold-500/10 border border-gold-500/20 text-gold-400 px-4 py-1.5 rounded-full text-sm font-medium mb-4">
+            {config.services[0].title} & Verstopfung
+          </div>
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">Unsere Leistungen</h1>
           <p className="text-white/60 text-lg max-w-2xl">
-            Wir bieten Ihnen ein breites Spektrum an Klempnerleistungen in Hamburg – vom Notdienst bis zur geplanten Sanitärarbeit.
+            {config.hero.subtitle}
           </p>
         </div>
       </section>

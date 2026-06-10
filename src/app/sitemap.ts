@@ -1,9 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { CITIES } from '@/data/cities';
-import { SERVICES } from '@/data/site';
+import { SERVICES, getSiteConfig } from '@/data/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://ruhrpottfix.de';
+  const config = getSiteConfig();
+  const baseUrl = `https://${config.domain}`;
 
   const staticPages = [
     { url: baseUrl, lastModified: new Date(), changeFrequency: 'weekly' as const, priority: 1.0 },

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { CITIES, getCityBySlug } from '@/data/cities';
-import { SERVICES } from '@/data/site';
+import { SERVICES, getSiteConfig } from '@/data/site';
 import { getMetaTitle, getMetaDescription } from '@/lib/utils';
 import Link from 'next/link';
 import HeroSection from '@/components/HeroSection';
@@ -31,13 +31,14 @@ export default async function CityPage({ params }: Props) {
   const { city: slug } = await params;
   const city = getCityBySlug(slug);
   if (!city) return <div className="py-20 text-center text-gray-500">Stadt nicht gefunden.</div>;
+  const config = getSiteConfig();
 
   return (
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Startseite', url: 'https://ruhrpottfix.de' },
-          { name: city.name, url: `https://ruhrpottfix.de/${city.slug}` },
+          { name: 'Startseite', url: `https://${config.domain}` },
+          { name: city.name, url: `https://${config.domain}/${city.slug}` },
         ]}
       />
       <ServiceSchema title={`Klempner in ${city.name}`} description={city.description} />
@@ -50,8 +51,7 @@ export default async function CityPage({ params }: Props) {
               Klempner in ganz {city.name}
             </h2>
             <p className="text-gray-600 mt-3 max-w-2xl mx-auto">
-              Wir sind in allen {city.name}er Stadtteilen für Sie da. Wählen Sie Ihren Stadtteil oder
-              Ihre gewünschte Leistung.
+              Wir sind in allen {city.name}er Stadtteilen für Sie da. Nur Rohrreinigung & Verstopfungsbeseitigung – darauf sind wir spezialisiert.
             </p>
           </div>
 

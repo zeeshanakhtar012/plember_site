@@ -1,18 +1,24 @@
 import type { Metadata } from 'next';
 import { getMetaTitle } from '@/lib/utils';
 import { BreadcrumbSchema } from '@/components/SchemaMarkup';
+import { getSiteConfig } from '@/data/site';
 
-export const metadata: Metadata = {
-  title: getMetaTitle('Datenschutzrichtlinie'),
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const config = getSiteConfig();
+  return {
+    title: getMetaTitle('Datenschutzrichtlinie'),
+  };
+}
 
 export default function DatenschutzPage() {
+  const config = getSiteConfig();
+
   return (
     <>
       <BreadcrumbSchema
         items={[
-          { name: 'Startseite', url: 'https://ruhrpottfix.de' },
-          { name: 'Datenschutz', url: 'https://ruhrpottfix.de/datenschutz' },
+          { name: 'Startseite', url: `https://${config.domain}` },
+          { name: 'Datenschutz', url: `https://${config.domain}/datenschutz` },
         ]}
       />
       <div className="bg-gray-50 py-12 md:py-16">

@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { SERVICES } from '@/data/site';
+import { SERVICES, getSiteConfig } from '@/data/site';
 
 export default function ServicesSection({ showAll }: { showAll?: boolean }) {
   const services = showAll ? SERVICES : SERVICES.filter((s) => s.featured);
+  const config = getSiteConfig();
 
   return (
     <section className="py-20 md:py-28 bg-white">
@@ -10,10 +11,10 @@ export default function ServicesSection({ showAll }: { showAll?: boolean }) {
         <div className="text-center max-w-2xl mx-auto mb-16">
           <p className="text-gold-500 font-semibold text-sm uppercase tracking-[0.15em] mb-3">Unsere Leistungen</p>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-navy-900 leading-tight">
-            Alle Klempnerleistungen aus einer Hand
+            Rohrreinigung & Verstopfungsbeseitigung
           </h2>
           <p className="text-gray-500 mt-4 text-lg">
-            Wir bieten vielfältige Dienstleistungen rund um Klempnerei, Rohrreinigung und Hilfe bei Verstopfungen in Hamburg.
+            {config.hero.subtitle}
           </p>
         </div>
 
@@ -22,7 +23,7 @@ export default function ServicesSection({ showAll }: { showAll?: boolean }) {
             <Link
               key={service.slug}
               href={`/leistungen/${service.slug}`}
-              className="card-premium group relative overflow-hidden"
+              className="card-theme group relative overflow-hidden"
             >
               {service.image && (
                 <div
