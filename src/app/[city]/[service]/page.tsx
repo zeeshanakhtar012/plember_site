@@ -6,7 +6,7 @@ import HeroSection from '@/components/HeroSection';
 import EmergencyCTA from '@/components/EmergencyCTA';
 import ContactForm from '@/components/ContactForm';
 import FAQ from '@/components/FAQ';
-import { BreadcrumbSchema, ServiceSchema } from '@/components/SchemaMarkup';
+import { BreadcrumbSchema, ServiceSchema, LocalBusinessSchema } from '@/components/SchemaMarkup';
 
 interface Props {
   params: Promise<{ city: string; service: string }>;
@@ -31,18 +31,31 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = city ? SERVICES.find((s) => s.slug === slug) : null;
   const district = city ? city.districts.find((d) => d.toLowerCase().replace(/\s+/g, '-') === slug) : null;
   const config = getSiteConfig();
+  const baseUrl = `https://${config.domain}`;
 
   if (!city) return {};
   if (service) {
+    const url = `${baseUrl}/${citySlug}/${slug}`;
+    const title = `${service.title} in ${city.name} – ${config.name} ${city.name}`;
+    const description = getMetaDescription(`${service.title} in ${city.name}`, citySlug);
     return {
-      title: `${service.title} in ${city.name} – ${config.name} ${city.name}`,
-      description: getMetaDescription(`${service.title} in ${city.name}`, citySlug),
+      title,
+      description,
+      robots: { index: true, follow: true },
+      alternates: { canonical: url },
+      openGraph: { title, description, url, siteName: config.name, locale: 'de_DE', type: 'website' },
     };
   }
   if (district) {
+    const url = `${baseUrl}/${citySlug}/${slug}`;
+    const title = `${config.name} in ${district} (${city.name})`;
+    const description = getMetaDescription(`Klempner in ${district}, ${city.name}`, citySlug);
     return {
-      title: `${config.name} in ${district} (${city.name})`,
-      description: getMetaDescription(`Klempner in ${district}, ${city.name}`, citySlug),
+      title,
+      description,
+      robots: { index: true, follow: true },
+      alternates: { canonical: url },
+      openGraph: { title, description, url, siteName: config.name, locale: 'de_DE', type: 'website' },
     };
   }
   return { title: `${config.name} in ${city.name}` };
@@ -63,6 +76,7 @@ export default async function CityServicePage({ params }: Props) {
   if (service) {
     return (
       <>
+        <LocalBusinessSchema citySlug={citySlug} />
         <BreadcrumbSchema
           items={[
             { name: 'Startseite', url: baseUrl },
@@ -147,6 +161,7 @@ export default async function CityServicePage({ params }: Props) {
   if (district) {
     return (
       <>
+        <LocalBusinessSchema citySlug={citySlug} />
         <BreadcrumbSchema
           items={[
             { name: 'Startseite', url: baseUrl },

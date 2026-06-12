@@ -1,8 +1,8 @@
 import { getLocalBusinessSchema, getServiceSchema } from '@/lib/utils';
 import { FAQS } from '@/data/site';
 
-export function LocalBusinessSchema() {
-  const schema = getLocalBusinessSchema();
+export function LocalBusinessSchema({ citySlug }: { citySlug?: string }) {
+  const schema = getLocalBusinessSchema(citySlug);
   return (
     <script
       type="application/ld+json"

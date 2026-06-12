@@ -7,7 +7,7 @@ import HeroSection from '@/components/HeroSection';
 import EmergencyCTA from '@/components/EmergencyCTA';
 import ContactForm from '@/components/ContactForm';
 import FAQ from '@/components/FAQ';
-import { BreadcrumbSchema, ServiceSchema } from '@/components/SchemaMarkup';
+import { BreadcrumbSchema, ServiceSchema, LocalBusinessSchema } from '@/components/SchemaMarkup';
 
 interface Props {
   params: Promise<{ city: string }>;
@@ -21,9 +21,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city: slug } = await params;
   const city = getCityBySlug(slug);
   if (!city) return {};
+  const url = `https://${getSiteConfig().domain}/${slug}`;
   return {
     title: getMetaTitle(`Klempner in ${city.name}`, slug),
     description: getMetaDescription(`Klempner in ${city.name}`, slug),
+    robots: { index: true, follow: true },
+    alternates: { canonical: url },
+    openGraph: {
+      title: `Klempner in ${city.name} – ${getSiteConfig().name}`,
+      description: getMetaDescription(`Klempner in ${city.name}`, slug),
+      url,
+      siteName: getSiteConfig().name,
+      locale: 'de_DE',
+      type: 'website',
+    },
   };
 }
 
@@ -35,6 +46,7 @@ export default async function CityPage({ params }: Props) {
 
   return (
     <>
+      <LocalBusinessSchema citySlug={slug} />
       <BreadcrumbSchema
         items={[
           { name: 'Startseite', url: `https://${config.domain}` },
